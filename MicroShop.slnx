@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/MicroShop.BuildingBlocks.csproj" />
+  </Folder>
+  <Folder Name="/src/Catalog.Api/">
+    <Project Path="src/Catalog.Api/MicroShop.Catalog.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Contracts/">
+    <Project Path="src/Contracts/MicroShop.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/MicroShop.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Notifications.Worker/">
+    <Project Path="src/Notifications.Worker/MicroShop.Notifications.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Ordering.Api/">
+    <Project Path="src/Ordering.Api/MicroShop.Ordering.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/ServiceDefaults/">
+    <Project Path="src/ServiceDefaults/MicroShop.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Catalog.Tests/">
+    <Project Path="tests/Catalog.Tests/MicroShop.Catalog.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Ordering.Tests/">
+    <Project Path="tests/Ordering.Tests/MicroShop.Ordering.Tests.csproj" />
+  </Folder>
+</Solution>
