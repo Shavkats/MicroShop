@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option csharp_namespace = "MicroShop.Contracts.Rpc";
+
+package microshop.catalog.v1;
+
+// Synchronous query used by Ordering to validate products and read current prices/stock.
+// Prices are sent as strings in invariant culture ("12.50") to avoid floating point surprises.
+service CatalogGrpc {
+  rpc GetProducts (GetProductsRequest) returns (GetProductsReply);
+}
+
+message GetProductsRequest {
+  repeated string product_ids = 1;
+}
+
+message ProductInfo {
+  string id = 1;
+  string name = 2;
+  string price = 3;
+  int32 stock_quantity = 4;
+}
+
+message GetProductsReply {
+  repeated ProductInfo products = 1;
+}
