@@ -1,0 +1,64 @@
+# Everything needed to run MicroShop locally:   docker compose up --build
+#   Gateway (the only public entry point) ..... http://localhost:8080
+#   Telemetry dashboard (traces/logs/metrics) . http://localhost:18888
+#   RabbitMQ management UI .................... http://localhost:15672   (microshop / microshop_dev)
+# The passwords below are development defaults only.
+name: microshop
+
+services:
+  # ---------------------------------------------------------------- infrastructure
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: microshop
+      POSTGRES_PASSWORD: microshop_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./deploy/docker/postgres-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U microshop -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: microshop
+      RABBITMQ_DEFAULT_PASS: microshop_dev
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # Standalone .NET Aspire dashboard used purely as an OTLP viewer for traces, logs and metrics.
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:latest
+    environment:
+      DASHBOARD__FRONTEND__AUTHMODE: Unsecured
+      DASHBOARD__OTLP__AUTHMODE: Unsecured
+    ports:
+      - "18888:18888"   # UI
+      - "18889:18889"   # OTLP/gRPC - published so services started from the IDE can export telemetry too
+
+  # ---------------------------------------------------------------- services
+
+volumes:
+  postgres-data:
